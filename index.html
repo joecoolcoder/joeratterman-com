@@ -67,7 +67,7 @@
       verse: 'daily-passage',
       quote: 'daily-quote'
     };
-    const dailyCacheVersions = { verse: 'v2', quote: 'v1' };
+    const dailyCacheVersions = { verse: 'v3', quote: 'v1' };
     let loadedDate = null;
     let loadingDaily = false;
 
@@ -94,7 +94,9 @@
         if (cached?.date === today && validDaily(kind, cached)) return cached;
       } catch { /* Browser storage may be unavailable. */ }
 
-      const response = await fetch(`https://goodwords.today/api/${dailySources[kind]}`, {
+      const endpoint = new URL(`https://goodwords.today/api/${dailySources[kind]}`);
+      if (kind === 'verse') endpoint.searchParams.set('translation', 'ESV');
+      const response = await fetch(endpoint, {
         cache: 'no-store', signal: AbortSignal.timeout(15000)
       });
       if (!response.ok) throw new Error('Daily content unavailable');
