@@ -67,7 +67,7 @@
       verse: 'daily-passage',
       quote: 'daily-quote'
     };
-    const dailyCacheVersions = { verse: 'v3', quote: 'v1' };
+    const dailyCacheVersions = { verse: 'v4', quote: 'v2' };
     let loadedDate = null;
     let loadingDaily = false;
 
@@ -95,6 +95,7 @@
       } catch { /* Browser storage may be unavailable. */ }
 
       const endpoint = new URL(`https://goodwords.today/api/${dailySources[kind]}`);
+      endpoint.searchParams.set('date', today);
       if (kind === 'verse') endpoint.searchParams.set('translation', 'ESV');
       const response = await fetch(endpoint, {
         cache: 'no-store', signal: AbortSignal.timeout(15000)
